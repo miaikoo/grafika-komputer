@@ -1,0 +1,90 @@
+# Final Project: Coffee Corner (Unity URP)
+
+Final Project EAS Grafika Komputer: sebuah kafe kecil satu ruangan (±8 × 6 × 3 m) yang bisa dijelajahi secara first-person, dengan dua suasana pencahayaan:
+
+- **Scene_Day**: matahari masuk lewat jendela depan.
+- **Scene_Night**: lampu gantung hangat, neon "OPEN", dan cahaya bulan.
+
+## Identitas
+
+- Kelompok: `Tim Unrendered` (Kelompok 9), Kelas `Grafika Komputer (B)`
+- Anggota:
+  - `Randi Palguna Artayasa`, `5025231020`
+  - `Hikmia Sofia Nur Izzati`, `5025231147`
+
+## Teknologi
+
+- Unity **6000.6.11f1**, Universal Render Pipeline (URP) 17.6, Forward+
+- New Input System, TextMeshPro, uGUI
+- Blender (model buatan kelompok), aset & texture CC0 dari [Poly Haven](https://polyhaven.com)
+
+## Cara membuka
+
+1. Buka **Unity Hub → Add → Add project from disk**, lalu pilih folder `FP-CoffeeCorner/CoffeeCorner`.
+2. Pakai editor versi **6000.6.11f1**. Pembukaan pertama agak lama karena Unity membuat ulang folder `Library/`.
+3. Buka `Assets/_Project/Scenes/Scene_Day.unity` atau `Scene_Night.unity`, lalu tekan **Play** (Ctrl+P).
+
+Jika scene belum ada, buat lewat menu **Tools → Coffee Corner → Build Day Scene** dan **Build Night Scene**.
+
+## Kontrol
+
+| Tombol | Aksi |
+| --- | --- |
+| WASD / panah | Jalan |
+| Mouse | Melihat sekeliling |
+| Shift | Lari |
+| E | Interaksi: pintu, saklar lampu bar, saklar lampu meja, papan menu, neon |
+| 1 – 4 | Kamera showcase: Wide, Bar, Cangkir (DoF), Jendela |
+| 0 | Kembali ke kamera player |
+| P | Post-processing ON/OFF (termasuk SSAO) |
+| Tab | Sembunyikan/tampilkan petunjuk kontrol |
+| Esc / klik kiri | Lepas / kunci cursor |
+
+## Fitur
+
+- **Scene & aset:** ruangan kafe dengan pintu, dua jendela, meja bar, kursi bar, meja pelanggan, rak, tanaman, mesin kopi, papan menu, dan neon "OPEN". Objek berulang memakai prefab (`PF_Table`, `PF_BarStool`, `PF_PendantLamp`, `PF_Plant`).
+- **Material:** URP Lit dengan texture PBR (base color + normal map) untuk kayu, bata, plester, ubin lantai, dan pintu. Logam (metallic), keramik (halus), dan kaca (transparan) dibedakan lewat parameter material. Emission dipakai untuk bohlam, neon, dan papan menu.
+- **Lighting:** Directional Light (Mixed, soft shadow), lampu gantung (Point), spot light di area bar, neon, dan reflection probe. Lampu bar memakai mode **Realtime** dan lampu meja di Night memakai mode **Baked**, untuk membandingkan baked vs realtime. Lighting Mode: Shadowmask.
+- **Post-processing:** Global Volume (Tonemapping ACES, Color Adjustments, Bloom, Vignette), SSAO, dan Depth of Field lewat Local Volume khusus untuk kamera cangkir.
+- **Interaksi:** first-person CharacterController yang tidak bisa menembus dinding dan meja, raycast interaction dengan prompt `[E] ...`, crosshair, panel info menu, dan petunjuk kontrol di layar.
+- **Eksperimen Inspector:** semua parameter penting bisa diubah di Inspector (`[SerializeField]` + tooltip).
+
+## Struktur
+
+```
+FP-CoffeeCorner/
+├── README.md                      dokumen ini
+└── CoffeeCorner/                  project Unity
+    ├── Assets/
+    │   ├── _Project/
+    │   │   ├── Scenes/            Scene_Day, Scene_Night
+    │   │   ├── Scripts/           Player/ Interaction/ UI/ Utility/ Editor/ (namespace CoffeeCorner)
+    │   │   ├── Materials/         material URP Lit (M_Wood, M_Brick, M_Metal, ...)
+    │   │   ├── Prefabs/           PF_Table, PF_BarStool, PF_PendantLamp, PF_Plant
+    │   │   ├── Settings/          Volume Profile (VP_*) dan Lighting Settings (LS_*)
+    │   │   ├── Models/            Blender/ (buatan kelompok), External/ (CC0 Poly Haven)
+    │   │   ├── Textures/          texture PBR
+    │   │   ├── Docs/              MANUAL_STEPS, EXPERIMENTS, ASSET_CREDITS
+    │   │   └── README.md          detail teknis & pemenuhan requirement
+    │   ├── Settings/              URP Asset & Renderer (PC_RPAsset, PC_Renderer)
+    │   └── TextMesh Pro/          font & shader TMP
+    ├── Packages/
+    └── ProjectSettings/
+```
+
+Folder `Library/`, `Temp/`, `Logs/`, `UserSettings/`, dan file `.csproj`/`.slnx` tidak di-commit (lihat `.gitignore`). Unity membuatnya ulang otomatis.
+
+## Dokumen lain
+
+- [Detail teknis & pemenuhan requirement](CoffeeCorner/Assets/_Project/README.md)
+- [Langkah manual di Unity Editor](CoffeeCorner/Assets/_Project/Docs/MANUAL_STEPS.md): import model, texture, bake, screenshot
+- [Eksperimen parameter](CoffeeCorner/Assets/_Project/Docs/EXPERIMENTS.md)
+- [Kredit aset](CoffeeCorner/Assets/_Project/Docs/ASSET_CREDITS.md)
+
+## Screenshot
+
+_Belum diisi: tambahkan screenshot 4 kamera showcase untuk Day & Night, perbandingan PP ON/OFF, dan sebelum/sesudah bake._
+
+## Lisensi
+
+Dibuat untuk keperluan pendidikan sebagai tugas mata kuliah Grafika Komputer. Aset eksternal berlisensi CC0, rinciannya ada di [ASSET_CREDITS.md](CoffeeCorner/Assets/_Project/Docs/ASSET_CREDITS.md).
