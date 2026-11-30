@@ -42,7 +42,7 @@ Jika scene belum ada, buat lewat menu **Tools → Coffee Corner → Build Day Sc
 
 ## Fitur
 
-- **Scene & aset:** ruangan kafe dengan pintu, dua jendela, meja bar, kursi bar, meja pelanggan, rak, tanaman, mesin kopi, papan menu, dan neon "OPEN". Objek berulang memakai prefab (`PF_Table`, `PF_BarStool`, `PF_PendantLamp`, `PF_Plant`).
+- **Scene & aset:** ruangan kafe dengan pintu, dua jendela, meja bar, kursi bar, meja pelanggan, rak, tanaman, mesin kopi, papan menu, dan neon "OPEN". Objek berulang memakai prefab (`PF_Table`, `PF_BarStool`, `PF_PendantLamp`, `PF_Plant`, serta Prefab Variant model Blender `PF_CoffeeCup` dan `PF_FlowerPot`).
 - **Material:** URP Lit dengan texture PBR (base color + normal map) untuk kayu, bata, plester, ubin lantai, dan pintu. Logam (metallic), keramik (halus), dan kaca (transparan) dibedakan lewat parameter material. Emission dipakai untuk bohlam, neon, dan papan menu.
 - **Lighting:** Directional Light (Mixed, soft shadow), lampu gantung (Point), spot light di area bar, neon, dan reflection probe. Lampu bar memakai mode **Realtime** dan lampu meja di Night memakai mode **Baked**, untuk membandingkan baked vs realtime. Lighting Mode: Shadowmask.
 - **Post-processing:** Global Volume (Tonemapping ACES, Color Adjustments, Bloom, Vignette), SSAO, dan Depth of Field lewat Local Volume khusus untuk kamera cangkir.
@@ -60,7 +60,7 @@ FP-CoffeeCorner/
     │   │   ├── Scenes/            Scene_Day, Scene_Night
     │   │   ├── Scripts/           Player/ Interaction/ UI/ Utility/ Editor/ (namespace CoffeeCorner)
     │   │   ├── Materials/         material URP Lit (M_Wood, M_Brick, M_Metal, ...)
-    │   │   ├── Prefabs/           PF_Table, PF_BarStool, PF_PendantLamp, PF_Plant
+    │   │   ├── Prefabs/           PF_Table, PF_BarStool, PF_PendantLamp, PF_Plant, PF_CoffeeCup, PF_FlowerPot
     │   │   ├── Settings/          Volume Profile (VP_*) dan Lighting Settings (LS_*)
     │   │   ├── Models/            Blender/ (buatan kelompok), External/ (CC0 Poly Haven)
     │   │   ├── Textures/          texture PBR

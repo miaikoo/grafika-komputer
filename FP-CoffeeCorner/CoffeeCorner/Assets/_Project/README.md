@@ -33,7 +33,7 @@ _Project/
   Scenes/      Scene_Day, Scene_Night
   Scripts/     Player/ Interaction/ UI/ Utility/ Editor/   (namespace CoffeeCorner)
   Materials/   12 material URP/Lit (M_Wood, M_Brick, M_Metal, M_Ceramic, M_Emissive*, ...)
-  Prefabs/     PF_Table, PF_BarStool, PF_PendantLamp, PF_Plant
+  Prefabs/     PF_Table, PF_BarStool, PF_PendantLamp, PF_Plant, PF_CoffeeCup & PF_FlowerPot (Prefab Variant model Blender)
   Settings/    VP_Day, VP_Night, VP_CupDoF (Volume Profile), LS_Day, LS_Night (Lighting Settings)
   Models/      Blender/ (buatan kelompok), External/ (7 model CC0 Poly Haven, otomatis dipakai builder)
   Textures/    texture PBR CC0 (Wood, Brick, Plaster, FloorTile, Door — base color + normal)

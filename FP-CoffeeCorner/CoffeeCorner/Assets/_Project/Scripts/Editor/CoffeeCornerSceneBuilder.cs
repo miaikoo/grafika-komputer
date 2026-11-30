@@ -26,15 +26,18 @@ namespace CoffeeCorner.EditorTools
         public const string NightScenePath = ScenesFolder + "/Scene_Night.unity";
 
         // Dimensi ruangan (m). Origin di tengah lantai.
-        private const float HalfX = 4f, HalfZ = 3f, RoomH = 3f, WallT = 0.2f;
+        // internal: dipakai juga oleh BlenderPropsInstaller untuk menaruh model Blender.
+        internal const float HalfX = 4f, HalfZ = 3f, RoomH = 3f, WallT = 0.2f;
         private const float DoorHalfW = 0.5f, DoorH = 2.1f;
-        private const float WinX = 2.6f, WinHalfW = 0.8f, WinBottom = 0.9f, WinTop = 2.2f;
-        private const float FrontZ = -HalfZ - WallT * 0.5f;   // pusat tebal dinding depan
+        internal const float WinX = 2.6f, WinHalfW = 0.8f, WinBottom = 0.9f, WinTop = 2.2f;
+        internal const float FrontZ = -HalfZ - WallT * 0.5f;   // pusat tebal dinding depan
         private const float BarZ = 1.2f, BarTopY = 1.05f;
         private static readonly Vector3 CupPos = new Vector3(0.3f, BarTopY, 1.05f);
 
+        // ReflectionProbeStatic: tanpa flag ini Reflection Probe (baked) tidak "melihat" ruangan dan logam memantulkan warna latar.
         private const StaticEditorFlags EnvFlags = StaticEditorFlags.ContributeGI | StaticEditorFlags.BatchingStatic |
-                                                   StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic;
+                                                   StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic |
+                                                   StaticEditorFlags.ReflectionProbeStatic;
 
         private static bool _night;
         private static readonly Dictionary<string, Material> MatCache = new Dictionary<string, Material>();
@@ -123,6 +126,9 @@ namespace CoffeeCorner.EditorTools
             WireSystems(camRoot, showcase, ui, volumes);
             ApplyEnvironmentSettings(sun);
 
+            // Model Blender kelompok (bingkai foto, cangkir, pot bunga) menggantikan/menambah props primitive.
+            BlenderPropsInstaller.InstallInOpenScene();
+
             Lightmapping.lightingSettings = VolumeProfileFactory.GetLightingSettings(night);
 
             EditorSceneManager.MarkSceneDirty(scene);
@@ -198,9 +204,9 @@ namespace CoffeeCorner.EditorTools
             NoCollider(Box("KickPlate", bar, new Vector3(0f, 0.06f, -0.305f), new Vector3(4f, 0.12f, 0.02f), "M_Metal"));
             MarkStatic(bar.gameObject);
 
+            // Satu kursi barista di belakang meja bar (sisi pelanggan dibiarkan lega).
             var stoolPrefab = GetOrCreatePrefab("PF_BarStool", BuildStoolPrefab);
-            for (int i = 0; i < 3; i++)
-                Place(stoolPrefab, furniture, $"BarStool_0{i + 1}", new Vector3(-1.2f + i * 1.2f, 0f, BarZ - 0.6f), 0f);
+            Place(stoolPrefab, furniture, "BarStool_01", new Vector3(0f, 0f, BarZ + 0.65f), 0f);
 
             var tablePrefab = GetOrCreatePrefab("PF_Table", BuildTablePrefab);
             Place(tablePrefab, furniture, "Table_01", new Vector3(-2.8f, 0f, -0.4f), 0f);
@@ -419,11 +425,14 @@ namespace CoffeeCorner.EditorTools
             lightGo.transform.SetParent(root, false);
             lightGo.transform.localPosition = new Vector3(0f, -0.9f, 0f);
             var light = lightGo.AddComponent<Light>();
-            ConfigLight(light, LightType.Point, MaterialFactory.Hex("#FFB366"), 1.5f, 3.5f, LightShadows.None, LightmapBakeType.Realtime);
+            ConfigLight(light, LightType.Point, MaterialFactory.Hex("#FFB366"), PendantIntensity, PendantRange, LightShadows.None, LightmapBakeType.Realtime);
             return root.gameObject;
         }
 
         // ================================================================ lighting
+
+        // Nilai hasil penyesuaian di Scene_Night (sebelumnya 1.5 / 3.5 bar, 1.0 / 3 meja: ruangan terlalu gelap).
+        private const float PendantIntensity = 2.5f, PendantRange = 10f;
 
         private static Light BuildLighting(Transform lightRoot)
         {
@@ -432,7 +441,7 @@ namespace CoffeeCorner.EditorTools
             sunGo.transform.rotation = Quaternion.Euler(35f, -30f, 0f); // masuk lewat jendela depan
             var sun = sunGo.AddComponent<Light>();
             if (_night)
-                ConfigLight(sun, LightType.Directional, MaterialFactory.Hex("#8FA8FF"), 0.2f, 0f, LightShadows.Soft, LightmapBakeType.Mixed);
+                ConfigLight(sun, LightType.Directional, MaterialFactory.Hex("#8FA8FF"), 0.4f, 0f, LightShadows.Soft, LightmapBakeType.Mixed);
             else
                 ConfigLight(sun, LightType.Directional, MaterialFactory.Hex("#FFF1DC"), 1.5f, 0f, LightShadows.Soft, LightmapBakeType.Mixed);
 
@@ -446,7 +455,7 @@ namespace CoffeeCorner.EditorTools
                 var l = lamp.GetComponentInChildren<Light>(true);
                 if (l != null)
                 {
-                    ConfigLight(l, LightType.Point, MaterialFactory.Hex("#FFB366"), 1.5f, 3.5f,
+                    ConfigLight(l, LightType.Point, MaterialFactory.Hex("#FFB366"), PendantIntensity, PendantRange,
                         i == 1 ? LightShadows.Soft : LightShadows.None, LightmapBakeType.Realtime);
                     l.enabled = _night; // kondisi awal = startOn
                     BarLights.Add(l);
@@ -462,7 +471,7 @@ namespace CoffeeCorner.EditorTools
                 var l = lamp.GetComponentInChildren<Light>(true);
                 if (l != null)
                 {
-                    ConfigLight(l, LightType.Point, MaterialFactory.Hex("#FFC48A"), 1.0f, 3f, LightShadows.Soft,
+                    ConfigLight(l, LightType.Point, MaterialFactory.Hex("#FFC48A"), PendantIntensity, PendantRange, LightShadows.Soft,
                         _night ? LightmapBakeType.Baked : LightmapBakeType.Realtime);
                     l.enabled = _night;
                     TableLights.Add(l);
@@ -476,7 +485,7 @@ namespace CoffeeCorner.EditorTools
             spotGo.transform.position = new Vector3(-1.0f, RoomH - 0.05f, BarZ - 0.7f);
             spotGo.transform.LookAt(new Vector3(-1.0f, BarTopY + 0.2f, BarZ + 0.1f));
             var spot = spotGo.AddComponent<Light>();
-            ConfigLight(spot, LightType.Spot, MaterialFactory.Hex("#FFE0B0"), 3f, 5f, LightShadows.Soft, LightmapBakeType.Realtime);
+            ConfigLight(spot, LightType.Spot, MaterialFactory.Hex("#FFE0B0"), 5f, 5f, LightShadows.Soft, LightmapBakeType.Realtime);
             spot.spotAngle = 50f;
             spot.innerSpotAngle = 30f;
             spot.enabled = _night;
@@ -498,6 +507,27 @@ namespace CoffeeCorner.EditorTools
             probe.mode = ReflectionProbeMode.Baked;
             probe.size = new Vector3(HalfX * 2f, RoomH, HalfZ * 2f);
             probe.boxProjection = true;
+            if (_night)
+            {
+                // Night tanpa skybox: latar probe (terlihat lewat jendela) dibuat gelap, bukan biru bawaan Unity.
+                probe.clearFlags = ReflectionProbeClearFlags.SolidColor;
+                probe.backgroundColor = MaterialFactory.Hex("#14100E");
+            }
+
+            // Day: Area Light (Baked) di tiap jendela meniru cahaya langit yang masuk. Tanpa ini, setelah bake ruangan
+            // gelap karena GI menghitung langit terhalang dinding & plafon (sebelum bake, ambient Skybox tidak terhalang).
+            if (!_night)
+            {
+                foreach (float x in new[] { -WinX, WinX })
+                {
+                    var winGo = new GameObject(x < 0f ? "WindowLight_L" : "WindowLight_R");
+                    winGo.transform.SetParent(lightRoot, false);
+                    winGo.transform.localPosition = new Vector3(x, (WinBottom + WinTop) / 2f, FrontZ + 0.04f); // menghadap +Z (ke dalam)
+                    var area = winGo.AddComponent<Light>();
+                    ConfigLight(area, LightType.Rectangle, MaterialFactory.Hex("#E6F0FF"), 20f, 0f, LightShadows.Soft, LightmapBakeType.Baked);
+                    area.areaSize = new Vector2(WinHalfW * 2f, WinTop - WinBottom);
+                }
+            }
 
             return sun;
         }
@@ -530,8 +560,8 @@ namespace CoffeeCorner.EditorTools
             {
                 RenderSettings.skybox = null;
                 RenderSettings.ambientMode = AmbientMode.Flat;
-                RenderSettings.ambientLight = MaterialFactory.Hex("#0E1220");
-                RenderSettings.reflectionIntensity = 0.5f;
+                RenderSettings.ambientLight = MaterialFactory.Hex("#3A3236"); // sebelumnya #0E1220 (terlalu gelap)
+                RenderSettings.reflectionIntensity = 1f;
             }
             else
             {

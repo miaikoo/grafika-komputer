@@ -51,8 +51,18 @@ Simpan file di `Models/Blender/` (buatan kelompok) dan `Models/External/` (aset 
 > (meja bundar, kursi kayu, rak pajangan, tanaman pot, mesin kasir, croissant, jam dinding). Builder otomatis
 > memakai model ini (skala & posisi disesuaikan, Generate Lightmap UVs dinyalakan, collider kotak ditambahkan).
 > Kalau folder model dihapus, builder kembali memakai primitive.
-> Yang **masih perlu dibuat kelompok di Blender**: cangkir, meja bar, kursi bar, papan menu, neon "OPEN"
+> Yang **masih bisa dibuat kelompok di Blender**: meja bar, kursi bar, papan menu, neon "OPEN"
 > (dan mesin kopi, karena tidak ada versi CC0-nya).
+
+> ✅ **Model Blender kelompok** (`Models/Blender/`): bingkai foto pemandangan (`WallFrame_Nature`),
+> cangkir kopi + latte art (`CoffeeCup`), dan pot bunga tong kayu (`FlowerPot_Barrel`).
+> Sumber: `FP-CoffeeCorner/Blender/Kelompok9_CafeProps.blend`.
+> Pasang ke kedua scene lewat **Tools → Coffee Corner → Pasang Model Blender (Day & Night)**
+> (juga otomatis saat Build scene). Menu ini mengatur import (Generate Lightmap UVs, remap material ke
+> `M_Wood`, `M_Door`, `M_Ceramic`, `M_FramePhoto`, `M_FlowerPalette`, dst.), mengganti isi `Cup_01..03`,
+> menaruh bingkai di dinding kiri, dan pot di ambang kedua jendela. Jalankan **sebelum bake lighting**.
+> Cangkir & pot dipasang dari **Prefab Variant** `Prefabs/PF_CoffeeCup` dan `Prefabs/PF_FlowerPot`
+> (dibuat otomatis dari FBX; export ulang dari Blender tetap ikut). Edit sekali di prefab → semua salinan berubah.
 
 **Checklist di Blender (sebelum export):**
 - [ ] Satuan meter (Scene Properties → Units → Metric, Unit Scale 1)
@@ -103,7 +113,11 @@ Simpan file di `Models/Blender/` (buatan kelompok) dan `Models/External/` (aset 
 1. Buka scene → **Window → Rendering → Lighting**.
 2. Lighting Settings Asset sudah terisi (`LS_Day` / `LS_Night`): Baked GI ON, **Shadowmask**,
    Progressive GPU, 20 texel/unit, max 1024. Jika GPU error → ganti Lightmapper ke **Progressive CPU**.
-3. Klik **Generate Lighting**. Catat **waktu bake** (pojok kanan bawah) untuk laporan.
+3. Klik **Generate Lighting**. Catat **waktu bake** (bawah jendela Lighting: *Total Bake Time*) untuk laporan.
+   Hasil Night: **11,14 detik**; Day: **5,22 detik** (dengan Area Light jendela: **4,43 detik**).
+   Keduanya 1 lightmap 512×512 (Shadowmask), GPU RTX 2050.
+   Objek static harus bertanda **Reflection Probe Static** (sudah otomatis dari builder / menu Pasang Model Blender),
+   kalau tidak, logam memantulkan warna latar probe (biru) karena probe tidak "melihat" ruangan.
 4. Ambil screenshot **sebelum & sesudah** bake dari kamera yang sama.
 5. Hal yang diamati:
    - Night: lampu meja (`PendantLamp_Table_*`, Mode **Baked**) **baru terlihat setelah bake**.
@@ -112,6 +126,10 @@ Simpan file di `Models/Blender/` (buatan kelompok) dan `Models/External/` (aset 
    - Directional Light Mode **Mixed**: bayangan objek static ter-bake ke shadowmask, objek dinamis tetap bayangan realtime.
    - Papan menu (static, emission `BakedEmissive`) ikut menerangi dinding sekitar setelah bake.
    - Reflection Probe ikut ter-bake → logam mesin kopi memantulkan isi ruangan.
+   - Day: **sebelum bake** ruangan terang karena ambient Skybox diberikan ke semua permukaan tanpa memperhitungkan
+     dinding/plafon. **Sesudah bake** ruangan gelap: GI menghitung cahaya langit hanya masuk lewat 2 jendela (lampu
+     Day mati). Solusi: **Area Light (Baked)** `WindowLight_L/R` di tiap jendela (1,6 × 1,3 m, warna #E6F0FF,
+     Intensity 20) meniru cahaya langit + **Indirect Intensity** `LS_Day` 1 → 1,5. Area Light hanya bekerja lewat bake.
 
 ## 8. Screenshot
 

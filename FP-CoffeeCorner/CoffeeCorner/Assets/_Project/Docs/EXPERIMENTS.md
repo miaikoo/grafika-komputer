@@ -17,7 +17,7 @@ Aturan:
 |---|----------|-----------|---------|---------|------------------|
 | 1 | Script | `PlayerController.moveSpeed` (Player) | 3 | 6 | kenyamanan jalan di ruangan kecil |
 | 2 | Material | `M_Metal` Smoothness | 0.2 | 0.8 | ketajaman pantulan mesin kopi |
-| 3 | Lighting | `PendantLamp_Bar_0x` → PointLight Intensity | 0.5 | 2 | keterbacaan area meja bar di malam hari |
+| 3 | Lighting | `PendantLamp_*` → PointLight Intensity / Range | 1.5 / 3.5 | 2.5 / 10 | keterbacaan ruangan di malam hari |
 | 4 | Post-processing | Bloom Intensity (`VP_Night`) | 0.3 | 2 | glow neon vs keterbacaan teks "OPEN" |
 | 5 (cadangan) | Script | `Interactor.interactDistance` | 1.5 | 4 | kemudahan memicu interaksi |
 | 6 (cadangan) | Lighting | `SpotLight_Bar` Spot Angle | 30 | 70 | luas area sorot |
@@ -44,13 +44,16 @@ Eksp. 4 → tombol **4** (Window) di Scene_Night, Eksp. 6 → tombol **2**, Eksp
 - Efek yang terlihat:
 - Nilai akhir & alasan:
 
-## Eksperimen 3 — Lighting: Intensity lampu gantung bar
-- Objek/Komponen   : PendantLamp_Bar_01..03 → PointLight → Intensity (ubah ketiganya sama)
+## Eksperimen 3 — Lighting: Intensity & Range lampu gantung
+- Objek/Komponen   : PendantLamp_Bar_01..03 & PendantLamp_Table_01..02 → PointLight → Intensity, Range
 - Kondisi pengamatan: Scene_Night, kamera 1 (ShowcaseCam_Wide)
-- Nilai A          : 0.5          Screenshot:
-- Nilai B          : 2            Screenshot:
-- Efek yang terlihat:
-- Nilai akhir & alasan:
+- Nilai A          : Intensity 1.5 (meja 1.0), Range 3.5 (meja 3)     Screenshot:
+- Nilai B          : Intensity 2.5, Range 10                          Screenshot:
+- Efek yang terlihat: A: cahaya hanya mengenai meja bar, lantai & sudut ruangan gelap.
+                      B: seluruh ruangan terbaca, meja pelanggan ikut terang. (lengkapi dari pengamatan)
+- Nilai akhir & alasan: B (2.5 / 10). Ruangan 8 × 6 m, jadi Range 10 membuat cahaya merata.
+- Catatan ikut diubah: Ambient Color #0E1220 → #3A3236, SpotLight_Bar 3 → 5, Directional (bulan) 0.2 → 0.4,
+  Reflection Intensity 0.5 → 1, lalu bake (Night: 11,14 detik).
 
 ## Eksperimen 4 — Post-processing: Bloom Intensity
 - Objek/Komponen   : Assets/_Project/Settings/VP_Night → Bloom → Intensity
@@ -94,8 +97,9 @@ Eksp. 4 → tombol **4** (Window) di Scene_Night, Eksp. 6 → tombol **2**, Eksp
 | jumpHeight | 0 (lompat mati) |
 | interactDistance | 2.5 |
 | M_Metal Metallic / Smoothness | 1 / 0.75 |
-| PendantLamp_Bar Intensity / Range | 1.5 / 3.5 |
-| SpotLight_Bar Intensity / Angle / Inner | 3 / 50 / 30 |
+| PendantLamp_Bar & _Table Intensity / Range | 2.5 / 10 (awal: 1.5 / 3.5 bar, 1.0 / 3 meja) |
+| SpotLight_Bar Intensity / Angle / Inner | 5 / 50 / 30 (awal intensity 3) |
+| Night: Directional (bulan) / Ambient Color / Reflection Intensity | 0.4 / #3A3236 / 1 (awal 0.2 / #0E1220 / 0.5) |
 | VP_Night Bloom Threshold / Intensity / Scatter | 0.9 / 0.7 / 0.7 |
 | VP_Day Bloom Threshold / Intensity / Scatter | 1.1 / 0.4 / 0.6 |
 | VP_Night Post Exposure / Contrast / Saturation | 0.3 / 15 / -5 |

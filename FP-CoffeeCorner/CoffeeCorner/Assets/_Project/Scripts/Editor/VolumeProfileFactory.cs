@@ -136,6 +136,8 @@ namespace CoffeeCorner.EditorTools
                 lightmapper = LightingSettings.Lightmapper.ProgressiveGPU,
                 lightmapResolution = 20f,
                 lightmapMaxSize = 1024,
+                // Day: pantulan cahaya dari jendela dikuatkan supaya interior tidak terlalu gelap setelah bake.
+                indirectScale = path == LightingDayPath ? 1.5f : 1f,
             };
             // Catatan: bake TIDAK dijalankan dari kode. Bake manual via Window > Rendering > Lighting.
             AssetDatabase.CreateAsset(ls, path);
