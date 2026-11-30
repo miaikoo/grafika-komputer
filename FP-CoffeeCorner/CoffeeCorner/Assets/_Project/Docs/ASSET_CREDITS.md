@@ -4,7 +4,9 @@ Isi setiap aset yang dipakai di scene. Untuk aset eksternal, cantumkan URL dan l
 
 | Nama Aset | Sumber/URL | Lisensi | Buatan Kelompok? | Dimodifikasi? |
 |-----------|------------|---------|------------------|---------------|
-| Cangkir kopi (Cup) | Blender — `Models/Blender/` | – | Ya | – |
+| Cangkir kopi + tatakan (`CoffeeCup`) | Blender — `Models/Blender/CoffeeCup/` (latte art `T_LatteArt` dibuat prosedural dengan Python di Blender) | – | Ya | – |
+| Bingkai foto pemandangan (`WallFrame_Nature`) | Blender — `Models/Blender/WallFrame_Nature/` (gambar `T_NatureLandscape` dibuat prosedural dengan Python di Blender) | – | Ya | Bingkai memakai texture `T_Wood` |
+| Pot bunga tong kayu mini (`FlowerPot_Barrel`) | Blender — `Models/Blender/FlowerPot_Barrel/` (warna bunga & daun dari palet `T_FlowerPalette`) | – | Ya | Tong memakai texture `T_Door` |
 | Meja bar (BarCounter) | Blender — `Models/Blender/` | – | Ya | – |
 | Kursi bar (BarStool) | Blender — `Models/Blender/` | – | Ya | – |
 | Papan menu (MenuBoard) | Blender — `Models/Blender/` | – | Ya | – |
@@ -26,6 +28,7 @@ Isi setiap aset yang dipakai di scene. Untuk aset eksternal, cantumkan URL dan l
 
 Semua aset Poly Haven berlisensi **CC0** (domain publik, boleh dipakai tanpa atribusi; tetap dicantumkan untuk laporan).
 File model ada di `Models/External/<nama>/`, texture di `Textures/` (resolusi 1K, bata & lantai 2K).
+File sumber model Blender kelompok: `FP-CoffeeCorner/Blender/Kelompok9_CafeProps.blend` (pratinjau: `Preview_CafeProps.png`).
 
 Kontribusi kelompok (isi): siapa membuat model apa, siapa menyusun scene, lighting, material, dan interaksi.
 
