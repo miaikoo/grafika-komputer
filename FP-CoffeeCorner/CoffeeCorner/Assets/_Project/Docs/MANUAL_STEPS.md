@@ -53,6 +53,21 @@ Menu ini hanya mengganti shader material, jadi scene tidak berubah dan tidak per
 Hubungan dengan interaksi: `SG_NeonPulse` memakai `_EmissionColor` yang sama dengan `LampToggle`, jadi **E** pada neon
 tetap menyalakan/mematikan neon; denyutnya hanya terlihat saat menyala. Buka graph dengan double-click file `.shadergraph`.
 
+### VFX partikel (`Assets/_Project/VFX/`)
+
+Pasang lewat **Tools → Coffee Corner → Pasang VFX Uap (Cangkir & Mesin Kopi)** (juga otomatis saat Build scene).
+Tidak perlu bake ulang (partikel tidak static).
+
+| Efek | Jenis | Letak | Pemicu |
+|---|---|---|---|
+| `Steam` | ambient / continuous (loop, 7 partikel/detik) | child di prefab `PF_CoffeeCup` → semua cangkir | otomatis saat Play |
+| `SteamBurst` | event / burst (45 partikel sekali semprot) | `Props/CoffeeMachine/SteamBurst` (ujung steam wand) | **E** di mesin kopi → "Seduh kopi" (`CoffeeMachineBrew`) |
+
+Keduanya Particle System bawaan + material `M_Steam` (URP Particles/Unlit, transparan) dengan texture asap
+prosedural `T_Steam`. Modul: Shape (cone ke atas), Size/Color over Lifetime (membesar & memudar), Rotation, Noise
+(bergoyang); burst memakai Limit Velocity agar semburan cepat lalu melambat. Parameter Inspector `CoffeeMachineBrew`:
+Burst Count, Cooldown.
+
 ## 3. Cek URP Asset & Renderer
 
 Sudah sesuai dari template URP, cukup diverifikasi:

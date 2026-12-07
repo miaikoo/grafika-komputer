@@ -33,7 +33,7 @@ Jika scene belum ada, buat lewat menu **Tools → Coffee Corner → Build Day Sc
 | WASD / panah | Jalan |
 | Mouse | Melihat sekeliling |
 | Shift | Lari |
-| E | Interaksi: pintu, saklar lampu bar, saklar lampu meja, papan menu, neon |
+| E | Interaksi: pintu, saklar lampu bar, saklar lampu meja, papan menu, neon, mesin kopi (seduh → semburan uap) |
 | 1 – 4 | Kamera showcase: Wide, Bar, Cangkir (DoF), Jendela |
 | 0 | Kembali ke kamera player |
 | P | Post-processing ON/OFF (termasuk SSAO) |
@@ -47,6 +47,7 @@ Jika scene belum ada, buat lewat menu **Tools → Coffee Corner → Build Day Sc
 - **Material:** URP Lit dengan texture PBR (base color + normal map) untuk kayu, bata, plester, ubin lantai, dan pintu. Logam (metallic), keramik (halus), dan kaca (transparan) dibedakan lewat parameter material. Emission dipakai untuk bohlam, neon, dan papan menu.
 - **Lighting:** Directional Light (Mixed, soft shadow), lampu gantung (Point), spot light di area bar, neon, dan reflection probe. Lampu bar memakai mode **Realtime** dan lampu meja di Night memakai mode **Baked**, untuk membandingkan baked vs realtime. Lighting Mode: Shadowmask. Suasana siang ↔ malam bisa diganti **saat aplikasi berjalan** dengan tombol **L** (`DayNightSwitcher`): scene pasangan beserta lightmap-nya dimuat dengan transisi fade, posisi & arah pandang player tetap.
 - **Shader Graph (buatan kelompok, `Assets/_Project/Shaders`):** `SG_NeonPulse` membuat neon "OPEN" berdenyut (Pulse Speed, Min Glow; tetap dinyalakan/dimatikan dengan **E** karena memakai `_EmissionColor` yang sama dengan saklar), dan `SG_CoffeeSwirl` membuat latte art di permukaan kopi berputar pelan dan bergoyang seperti diaduk (Rotate + Twirl berbasis Time; Spin Speed, Swirl Strength, Swirl Speed).
+- **VFX partikel (`Assets/_Project/VFX`):** uap kopi mengepul terus dari setiap cangkir (efek *ambient*, dipasang di prefab `PF_CoffeeCup`) dan semburan uap dari steam wand saat mesin kopi ditekan **E** → "Seduh kopi" (efek *burst*, `CoffeeMachineBrew`).
 - **Post-processing:** Global Volume (Tonemapping ACES, Color Adjustments, Bloom, Vignette), SSAO, dan Depth of Field lewat Local Volume khusus untuk kamera cangkir.
 - **Interaksi:** first-person CharacterController yang tidak bisa menembus dinding dan meja, raycast interaction dengan prompt `[E] ...`, crosshair, panel info menu, dan petunjuk kontrol di layar.
 - **Eksperimen Inspector:** semua parameter penting bisa diubah di Inspector (`[SerializeField]` + tooltip).

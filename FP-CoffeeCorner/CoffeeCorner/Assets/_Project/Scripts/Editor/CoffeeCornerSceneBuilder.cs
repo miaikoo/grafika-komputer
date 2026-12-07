@@ -132,6 +132,8 @@ namespace CoffeeCorner.EditorTools
             DayNightSwitchInstaller.InstallInOpenScene(night);
             // Shader Graph kelompok: neon berdenyut & latte art berputar (mengganti shader material).
             ShaderGraphInstaller.Apply();
+            // VFX: uap kopi di cangkir (prefab) + semburan uap mesin kopi saat E.
+            VfxInstaller.InstallInOpenScene();
 
             Lightmapping.lightingSettings = VolumeProfileFactory.GetLightingSettings(night);
 
