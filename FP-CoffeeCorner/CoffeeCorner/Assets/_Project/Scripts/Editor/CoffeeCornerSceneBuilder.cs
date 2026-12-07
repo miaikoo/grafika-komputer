@@ -618,12 +618,14 @@ namespace CoffeeCorner.EditorTools
         /// <summary>Return array kamera: [Wide, Bar, CupDoF, Window].</summary>
         private static Camera[] BuildShowcaseCameras(Transform camRoot)
         {
-            var cupTarget = CupPos + new Vector3(0f, 0.055f, 0f);
+            // Kamera 3: menunduk ±47° ke permukaan kopi (latte art Shader Graph + uap), lihat CupCameraInstaller.
+            var cupTarget = CupCameraInstaller.Target(CupPos);
             return new[]
             {
                 ShowcaseCam("ShowcaseCam_Wide", camRoot, new Vector3(3.6f, 2.4f, -2.6f), new Vector3(-0.5f, 1.0f, 0.8f), 58f),
                 ShowcaseCam("ShowcaseCam_Bar", camRoot, new Vector3(0f, 1.5f, -0.8f), new Vector3(-0.4f, 1.25f, BarZ + 0.1f), 55f),
-                ShowcaseCam("ShowcaseCam_CupDoF", camRoot, cupTarget + new Vector3(0.15f, 0.145f, -0.47f), cupTarget, 40f),
+                ShowcaseCam("ShowcaseCam_CupDoF", camRoot, cupTarget + CupCameraInstaller.CameraOffset, cupTarget,
+                    CupCameraInstaller.FieldOfView),
                 ShowcaseCam("ShowcaseCam_Window", camRoot, new Vector3(-3.3f, 1.45f, -0.8f), new Vector3(-WinX, 1.45f, -HalfZ), 60f),
             };
         }

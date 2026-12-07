@@ -20,7 +20,7 @@ namespace CoffeeCorner.EditorTools
         public const string LightingNightPath = SettingsFolder + "/LS_Night.lighting";
 
         /// <summary>Jarak fokus DoF (m) untuk shot cangkir.</summary>
-        public const float CupFocusDistance = 0.5f;
+        public const float CupFocusDistance = 0.41f; // = jarak kamera 3 ke permukaan kopi (CupCameraInstaller.CameraOffset)
 
         [MenuItem("Tools/Coffee Corner/Create Volume Profiles", priority = 2)]
         public static void CreateVolumeProfilesMenu()
