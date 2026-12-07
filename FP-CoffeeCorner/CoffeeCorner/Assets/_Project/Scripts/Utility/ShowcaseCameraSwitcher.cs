@@ -25,6 +25,16 @@ namespace CoffeeCorner
         private static readonly Key[] DigitKeys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 };
         private static readonly Key[] NumpadKeys = { Key.Numpad1, Key.Numpad2, Key.Numpad3, Key.Numpad4 };
 
+        /// <summary>Kamera yang aktif: -1 = kamera player, 0..3 = kamera showcase (tombol 1..4).</summary>
+        public int ActiveIndex { get; private set; } = -1;
+
+        /// <summary>Aktifkan kamera dari script lain (mis. saat ganti suasana siang/malam).</summary>
+        public void SetActiveCamera(int index)
+        {
+            int count = showcaseCameras != null ? showcaseCameras.Length : 0;
+            ActivateCamera(index >= 0 && index < count ? index : -1);
+        }
+
         private void Start()
         {
             // Semua kamera wajib Post Processing ON.
@@ -61,6 +71,7 @@ namespace CoffeeCorner
         private void ActivateCamera(int index)
         {
             bool showcase = index >= 0;
+            ActiveIndex = index;
 
             if (showcaseCameras != null)
                 for (int i = 0; i < showcaseCameras.Length; i++)

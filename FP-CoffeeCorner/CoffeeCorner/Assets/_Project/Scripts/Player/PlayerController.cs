@@ -41,9 +41,29 @@ namespace CoffeeCorner
         private float _verticalVelocity;
         private float _pitch;
 
+        /// <summary>Sudut menunduk/menengadah kamera saat ini (derajat).</summary>
+        public float Pitch => _pitch;
+
         private void Awake()
         {
             _controller = GetComponent<CharacterController>();
+        }
+
+        /// <summary>
+        /// Pindahkan player ke posisi & arah pandang tertentu (dipakai saat ganti suasana siang/malam).
+        /// CharacterController dimatikan sebentar karena posisi yang di-set langsung akan ditimpa olehnya.
+        /// </summary>
+        public void Teleport(Vector3 position, float yaw, float pitch)
+        {
+            if (_controller == null) _controller = GetComponent<CharacterController>();
+            bool wasEnabled = _controller.enabled;
+            _controller.enabled = false;
+            transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
+            _controller.enabled = wasEnabled;
+
+            _pitch = Mathf.Clamp(pitch, -maxLookAngle, maxLookAngle);
+            if (cameraHolder != null) cameraHolder.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
+            _verticalVelocity = 0f;
         }
 
         private void OnEnable()

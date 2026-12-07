@@ -32,6 +32,9 @@ namespace CoffeeCorner
         private float _hideLabelAt;
         private bool[] _featureInitialState;
 
+        /// <summary>Status post-processing saat ini.</summary>
+        public bool IsOn => _isOn;
+
         private void Start()
         {
             if (rendererFeatures != null)
@@ -53,7 +56,8 @@ namespace CoffeeCorner
                 statusLabel.gameObject.SetActive(false);
         }
 
-        private void SetPostProcessing(bool on)
+        /// <summary>Nyalakan/matikan post-processing. showLabel = tampilkan label status di pojok kanan atas.</summary>
+        public void SetPostProcessing(bool on, bool showLabel = true)
         {
             _isOn = on;
 
@@ -64,9 +68,9 @@ namespace CoffeeCorner
             if (rendererFeatures != null)
                 for (int i = 0; i < rendererFeatures.Length; i++)
                     if (rendererFeatures[i] != null)
-                        rendererFeatures[i].SetActive(on && _featureInitialState[i]);
+                        rendererFeatures[i].SetActive(on && (_featureInitialState == null || _featureInitialState[i]));
 
-            if (statusLabel != null)
+            if (statusLabel != null && showLabel)
             {
                 statusLabel.text = on ? "Post-processing: ON" : "Post-processing: OFF";
                 statusLabel.gameObject.SetActive(true);

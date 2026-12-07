@@ -28,6 +28,18 @@ Warning kuning `LiberationSans.ttf.meta ... below the supported minimum` berasal
 > Tips: ganti model lewat **prefab** (`PF_Table`, `PF_BarStool`, `PF_PendantLamp`, `PF_Plant`) — perubahan
 > otomatis berlaku di Day & Night, dan tetap aman walau scene di-build ulang.
 
+### Ganti siang ↔ malam saat aplikasi berjalan (tombol L)
+
+Scene lama dipasangi lewat **Tools → Coffee Corner → Pasang Ganti Siang-Malam (Day & Night)** (scene hasil Build
+sudah otomatis). Menu ini menambah `--- Lighting --- / DayNightSwitcher`, baris **L** di petunjuk kontrol, dan
+mengatur Build Settings (Scene_Day pertama, Scene_Night kedua). Tidak perlu bake ulang.
+
+Cara kerja: tekan **L** → layar fade → scene pasangan dimuat **beserta lightmap-nya** → posisi & arah pandang player,
+kamera showcase aktif, dan status post-processing dikembalikan → layar terang lagi.
+Alasan memuat scene pasangan (bukan menyalakan/mematikan lampu di scene yang sama): cahaya **Baked** tersimpan di
+lightmap, jadi mengubah lampu saat runtime tidak mengubahnya (lihat langkah 7: saklar lampu meja).
+Parameter di Inspector (`DayNightSwitcher`): tombol, scene tujuan, lama & warna fade.
+
 ## 3. Cek URP Asset & Renderer
 
 Sudah sesuai dari template URP, cukup diverifikasi:

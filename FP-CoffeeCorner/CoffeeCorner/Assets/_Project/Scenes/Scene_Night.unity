@@ -3772,6 +3772,7 @@ Transform:
   - {fileID: 1155222749}
   - {fileID: 2068444718}
   - {fileID: 574266311}
+  - {fileID: 1116945695}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410963262
@@ -7653,7 +7654,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 20, y: -20}
-  m_SizeDelta: {x: 400, y: 330}
+  m_SizeDelta: {x: 440, y: 360}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &904583669
 MonoBehaviour:
@@ -8809,6 +8810,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1113664352}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1116945694
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1116945695}
+  - component: {fileID: 1116945696}
+  m_Layer: 0
+  m_Name: DayNightSwitcher
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1116945695
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1116945694}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 409373727}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1116945696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1116945694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a30b10ef86e5acff091d0b5dd1418ded, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoffeeCorner.DayNightSwitcher
+  toggleKey: 26
+  targetScene: Scene_Day
+  fadeDuration: 0.4
+  fadeColor: {r: 0, g: 0, b: 0, a: 1}
+  player: {fileID: 1430163747}
+  cameraSwitcher: {fileID: 269773397}
+  postProcess: {fileID: 1087511847}
 --- !u!43 &1124692782
 Mesh:
   m_ObjectHideFlags: 0
@@ -9711,6 +9763,8 @@ MonoBehaviour:
     <b>0</b><pos=36%>Kembali ke player
 
     <b>P</b><pos=36%>Post-processing ON/OFF
+
+    <b>L</b><pos=36%>Ganti siang / malam
 
     <b>Tab</b><pos=36%>Sembunyikan petunjuk
 

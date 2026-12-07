@@ -128,6 +128,8 @@ namespace CoffeeCorner.EditorTools
 
             // Model Blender kelompok (bingkai foto, cangkir, pot bunga) menggantikan/menambah props primitive.
             BlenderPropsInstaller.InstallInOpenScene();
+            // Tombol L: ganti suasana siang/malam saat aplikasi berjalan (memuat scene pasangan).
+            DayNightSwitchInstaller.InstallInOpenScene(night);
 
             Lightmapping.lightingSettings = VolumeProfileFactory.GetLightingSettings(night);
 
@@ -712,7 +714,7 @@ namespace CoffeeCorner.EditorTools
 
             // Petunjuk kontrol (kiri atas).
             var hintPanel = UIImage("ControlsHint", c, new Color(0f, 0f, 0f, 0.55f));
-            Anchor(hintPanel.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, -20f), new Vector2(400f, 330f), new Vector2(0f, 1f));
+            Anchor(hintPanel.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(20f, -20f), new Vector2(440f, 360f), new Vector2(0f, 1f));
             var hintText = UIText("HintText", hintPanel.transform, "", 22f, TextAlignmentOptions.TopLeft, new Vector4(18f, 14f, 18f, 14f));
             var hintUI = canvasGo.AddComponent<ControlsHintUI>();
             Set(hintUI, "panel", hintPanel.gameObject);
@@ -727,6 +729,7 @@ namespace CoffeeCorner.EditorTools
                 $"<b>1 - 4</b>{p}Kamera showcase\n" +
                 $"<b>0</b>{p}Kembali ke player\n" +
                 $"<b>P</b>{p}Post-processing ON/OFF\n" +
+                $"<b>L</b>{p}Ganti siang / malam\n" +
                 $"<b>Tab</b>{p}Sembunyikan petunjuk\n" +
                 $"<b>Esc</b>{p}Lepas cursor");
 
@@ -1195,17 +1198,8 @@ namespace CoffeeCorner.EditorTools
             return false;
         }
 
-        private static void AddScenesToBuildSettings()
-        {
-            var list = EditorBuildSettings.scenes.ToList();
-            foreach (var path in new[] { DayScenePath, NightScenePath })
-            {
-                if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) == null) continue;
-                if (list.Any(s => s.path == path)) continue;
-                list.Add(new EditorBuildSettingsScene(path, true));
-            }
-            EditorBuildSettings.scenes = list.ToArray();
-        }
+        // Scene_Day pertama (scene awal aplikasi build), Scene_Night kedua; SampleScene template dikeluarkan.
+        private static void AddScenesToBuildSettings() => DayNightSwitchInstaller.EnsureBuildScenes();
 
         private static void LogSummary(string scenePath)
         {
@@ -1214,7 +1208,7 @@ namespace CoffeeCorner.EditorTools
             sb.AppendLine($"  Lampu bar (realtime, saklar 'LampSwitch'): {BarLights.Count} light, {BarBulbs.Count} bohlam, startOn={_night}");
             sb.AppendLine($"  Lampu meja ({(_night ? "BAKED" : "realtime")}, saklar 'LampSwitch_Table'): {TableLights.Count} light");
             sb.AppendLine($"  SSAO renderer feature ditemukan: {VolumeProfileFactory.FindSSAOFeatures().Count}");
-            sb.AppendLine("  Kontrol: WASD/Mouse/Shift, E interaksi, 1-4 kamera showcase, 0 player, P post-processing, Tab petunjuk.");
+            sb.AppendLine("  Kontrol: WASD/Mouse/Shift, E interaksi, 1-4 kamera showcase, 0 player, P post-processing, L ganti siang/malam, Tab petunjuk.");
             if (_night) sb.AppendLine("  Catatan: lampu meja (Baked) baru terlihat setelah Generate Lighting (Window > Rendering > Lighting).");
             Debug.Log(sb.ToString());
         }

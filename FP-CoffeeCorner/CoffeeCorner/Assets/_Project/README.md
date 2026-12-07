@@ -23,6 +23,7 @@ Langkah manual (import model, texture, bake, screenshot): `Docs/MANUAL_STEPS.md`
 | 1 – 4 | Kamera showcase (Wide, Bar, Cangkir DoF, Jendela) |
 | 0 | Kembali ke kamera player |
 | P | Post-processing ON/OFF |
+| L | Ganti suasana siang ↔ malam |
 | Tab | Sembunyikan/tampilkan petunjuk |
 | Esc / klik kiri | Lepas / kunci cursor |
 
@@ -51,7 +52,7 @@ keramik (halus), kaca (transparan); emission pada bohlam, neon, dan papan menu, 
 (papan menu memakai `BakedEmissive`). Texture PBR otomatis di-assign dari `Textures/` (`T_<Nama>_BaseColor/_Normal`).
 
 **3. Lighting** — Directional (Mixed, soft shadow) + environment (skybox / ambient warna) + Point (lampu gantung, neon) + Spot (mesin kopi);
-Day & Night sebagai scene terpisah; lampu bar **Realtime** (bisa di-toggle), lampu meja Night **Baked** (eksperimen bake),
+Day & Night sebagai scene terpisah yang bisa diganti saat runtime dengan tombol **L** (`DayNightSwitcher` memuat scene pasangan + lightmap-nya, posisi player dibawa); lampu bar **Realtime** (bisa di-toggle), lampu meja Night **Baked** (eksperimen bake),
 Lighting Mode Shadowmask. Pengamatan baked vs realtime: `MANUAL_STEPS.md` §7.
 
 **4. Post-processing & kamera** — Global Volume (Tonemapping ACES, Color Adjustments, Bloom, Vignette), SSAO renderer feature,

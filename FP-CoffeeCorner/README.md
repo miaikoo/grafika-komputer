@@ -37,6 +37,7 @@ Jika scene belum ada, buat lewat menu **Tools → Coffee Corner → Build Day Sc
 | 1 – 4 | Kamera showcase: Wide, Bar, Cangkir (DoF), Jendela |
 | 0 | Kembali ke kamera player |
 | P | Post-processing ON/OFF (termasuk SSAO) |
+| L | Ganti suasana siang ↔ malam (posisi & arah pandang tetap) |
 | Tab | Sembunyikan/tampilkan petunjuk kontrol |
 | Esc / klik kiri | Lepas / kunci cursor |
 
@@ -44,7 +45,7 @@ Jika scene belum ada, buat lewat menu **Tools → Coffee Corner → Build Day Sc
 
 - **Scene & aset:** ruangan kafe dengan pintu, dua jendela, meja bar, kursi bar, meja pelanggan, rak, tanaman, mesin kopi, papan menu, dan neon "OPEN". Objek berulang memakai prefab (`PF_Table`, `PF_BarStool`, `PF_PendantLamp`, `PF_Plant`, serta Prefab Variant model Blender `PF_CoffeeCup` dan `PF_FlowerPot`).
 - **Material:** URP Lit dengan texture PBR (base color + normal map) untuk kayu, bata, plester, ubin lantai, dan pintu. Logam (metallic), keramik (halus), dan kaca (transparan) dibedakan lewat parameter material. Emission dipakai untuk bohlam, neon, dan papan menu.
-- **Lighting:** Directional Light (Mixed, soft shadow), lampu gantung (Point), spot light di area bar, neon, dan reflection probe. Lampu bar memakai mode **Realtime** dan lampu meja di Night memakai mode **Baked**, untuk membandingkan baked vs realtime. Lighting Mode: Shadowmask.
+- **Lighting:** Directional Light (Mixed, soft shadow), lampu gantung (Point), spot light di area bar, neon, dan reflection probe. Lampu bar memakai mode **Realtime** dan lampu meja di Night memakai mode **Baked**, untuk membandingkan baked vs realtime. Lighting Mode: Shadowmask. Suasana siang ↔ malam bisa diganti **saat aplikasi berjalan** dengan tombol **L** (`DayNightSwitcher`): scene pasangan beserta lightmap-nya dimuat dengan transisi fade, posisi & arah pandang player tetap.
 - **Post-processing:** Global Volume (Tonemapping ACES, Color Adjustments, Bloom, Vignette), SSAO, dan Depth of Field lewat Local Volume khusus untuk kamera cangkir.
 - **Interaksi:** first-person CharacterController yang tidak bisa menembus dinding dan meja, raycast interaction dengan prompt `[E] ...`, crosshair, panel info menu, dan petunjuk kontrol di layar.
 - **Eksperimen Inspector:** semua parameter penting bisa diubah di Inspector (`[SerializeField]` + tooltip).
