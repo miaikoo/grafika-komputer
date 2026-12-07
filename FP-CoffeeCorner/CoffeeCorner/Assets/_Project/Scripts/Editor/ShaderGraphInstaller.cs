@@ -10,7 +10,7 @@ namespace CoffeeCorner.EditorTools
     ///                                      (LampToggle mengatur _EmissionColor yang juga dipakai shader ini).
     /// - M_CoffeeLatte  → SG_CoffeeSwirl : latte art di permukaan kopi berputar pelan & bergoyang seperti diaduk.
     /// Nilai lama material (warna, emission, texture, smoothness, flag GI) dipertahankan.
-    /// Menu: Tools > Coffee Corner > Pasang Shader Graph (Neon & Kopi). Dipanggil juga di akhir Build scene.
+    /// Sudah terpasang di Scene_Day & Scene_Night; dipanggil otomatis di akhir Build scene (menu pemasangnya sudah dihapus).
     /// </summary>
     public static class ShaderGraphInstaller
     {
@@ -18,7 +18,6 @@ namespace CoffeeCorner.EditorTools
         public const string NeonShaderPath = ShaderFolder + "/SG_NeonPulse.shadergraph";
         public const string CoffeeShaderPath = ShaderFolder + "/SG_CoffeeSwirl.shadergraph";
 
-        [MenuItem("Tools/Coffee Corner/Pasang Shader Graph (Neon & Kopi)", priority = 42)]
         public static void ApplyMenu()
         {
             int changed = Apply();

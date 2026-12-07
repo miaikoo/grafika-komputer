@@ -30,9 +30,9 @@ Warning kuning `LiberationSans.ttf.meta ... below the supported minimum` berasal
 
 ### Ganti siang ↔ malam saat aplikasi berjalan (tombol L)
 
-Scene lama dipasangi lewat **Tools → Coffee Corner → Pasang Ganti Siang-Malam (Day & Night)** (scene hasil Build
-sudah otomatis). Menu ini menambah `--- Lighting --- / DayNightSwitcher`, baris **L** di petunjuk kontrol, dan
-mengatur Build Settings (Scene_Day pertama, Scene_Night kedua). Tidak perlu bake ulang.
+Sudah terpasang di kedua scene (dan otomatis saat Build scene, lewat `DayNightSwitchInstaller`): objek
+`--- Lighting --- / DayNightSwitcher`, baris **L** di petunjuk kontrol, dan Build Settings (Scene_Day pertama,
+Scene_Night kedua). Tidak perlu bake ulang.
 
 Cara kerja: tekan **L** → layar fade → scene pasangan dimuat **beserta lightmap-nya** → posisi & arah pandang player,
 kamera showcase aktif, dan status post-processing dikembalikan → layar terang lagi.
@@ -42,8 +42,8 @@ Parameter di Inspector (`DayNightSwitcher`): tombol, scene tujuan, lama & warna 
 
 ### Shader Graph (`Assets/_Project/Shaders/`)
 
-Pasang lewat **Tools → Coffee Corner → Pasang Shader Graph (Neon & Kopi)** (juga otomatis saat Build scene).
-Menu ini hanya mengganti shader material, jadi scene tidak berubah dan tidak perlu bake ulang.
+Sudah terpasang (dan otomatis saat Build scene, lewat `ShaderGraphInstaller`). Pemasangnya hanya mengganti shader
+material, jadi scene tidak berubah dan tidak perlu bake ulang.
 
 | Shader | Material | Efek | Parameter (Inspector material) |
 |---|---|---|---|
@@ -55,8 +55,8 @@ tetap menyalakan/mematikan neon; denyutnya hanya terlihat saat menyala. Buka gra
 
 ### VFX partikel (`Assets/_Project/VFX/`)
 
-Pasang lewat **Tools → Coffee Corner → Pasang VFX Uap (Cangkir & Mesin Kopi)** (juga otomatis saat Build scene).
-Tidak perlu bake ulang (partikel tidak static).
+Sudah terpasang (dan otomatis saat Build scene, lewat `VfxInstaller`). Tidak perlu bake ulang (partikel tidak static).
+Kamera showcase 3 diarahkan ±47° ke permukaan kopi supaya latte art & uap terlihat (`CupCameraInstaller`).
 
 | Efek | Jenis | Letak | Pemicu |
 |---|---|---|---|
@@ -97,8 +97,8 @@ Simpan file di `Models/Blender/` (buatan kelompok) dan `Models/External/` (aset 
 > ✅ **Model Blender kelompok** (`Models/Blender/`): bingkai foto pemandangan (`WallFrame_Nature`),
 > cangkir kopi + latte art (`CoffeeCup`), dan pot bunga tong kayu (`FlowerPot_Barrel`).
 > Sumber: `FP-CoffeeCorner/Blender/Kelompok9_CafeProps.blend`.
-> Pasang ke kedua scene lewat **Tools → Coffee Corner → Pasang Model Blender (Day & Night)**
-> (juga otomatis saat Build scene). Menu ini mengatur import (Generate Lightmap UVs, remap material ke
+> Sudah terpasang di kedua scene (dan otomatis saat Build scene, lewat `BlenderPropsInstaller`). Pemasangnya mengatur
+> import (Generate Lightmap UVs, remap material ke
 > `M_Wood`, `M_Door`, `M_Ceramic`, `M_FramePhoto`, `M_FlowerPalette`, dst.), mengganti isi `Cup_01..03`,
 > menaruh bingkai di dinding kiri, dan pot di ambang kedua jendela. Jalankan **sebelum bake lighting**.
 > Cangkir & pot dipasang dari **Prefab Variant** `Prefabs/PF_CoffeeCup` dan `Prefabs/PF_FlowerPot`
@@ -156,7 +156,7 @@ Simpan file di `Models/Blender/` (buatan kelompok) dan `Models/External/` (aset 
 3. Klik **Generate Lighting**. Catat **waktu bake** (bawah jendela Lighting: *Total Bake Time*) untuk laporan.
    Hasil Night: **11,14 detik**; Day: **5,22 detik** (dengan Area Light jendela: **4,43 detik**).
    Keduanya 1 lightmap 512×512 (Shadowmask), GPU RTX 2050.
-   Objek static harus bertanda **Reflection Probe Static** (sudah otomatis dari builder / menu Pasang Model Blender),
+   Objek static harus bertanda **Reflection Probe Static** (sudah otomatis dari builder),
    kalau tidak, logam memantulkan warna latar probe (biru) karena probe tidak "melihat" ruangan.
 4. Ambil screenshot **sebelum & sesudah** bake dari kamera yang sama.
 5. Hal yang diamati:

@@ -16,7 +16,7 @@ namespace CoffeeCorner.EditorTools
     ///                   lewat CoffeeMachineBrew di root "CoffeeMachine".
     /// Texture asap dibuat prosedural (T_Steam.png) dan material M_Steam (transparan, alpha blend).
     /// Aman dijalankan berulang; pengaturan partikel yang sudah ada tidak ditimpa.
-    /// Menu: Tools > Coffee Corner > Pasang VFX Uap (Cangkir & Mesin Kopi). Dipanggil juga di akhir Build scene.
+    /// Sudah terpasang di Scene_Day & Scene_Night; dipanggil otomatis di akhir Build scene (menu pemasangnya sudah dihapus).
     /// </summary>
     public static class VfxInstaller
     {
@@ -31,7 +31,6 @@ namespace CoffeeCorner.EditorTools
         private const float CoffeeSurfaceY = 0.072f;
         private static readonly Vector3 SteamWandTip = new Vector3(0.18f, 0.12f, -0.25f);
 
-        [MenuItem("Tools/Coffee Corner/Pasang VFX Uap (Cangkir & Mesin Kopi)", priority = 43)]
         public static void InstallBothScenes()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

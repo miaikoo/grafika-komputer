@@ -14,7 +14,7 @@ namespace CoffeeCorner.EditorTools
     /// - FlowerPot_Barrel : pot bunga di ambang Window_L dan Window_R.
     /// Juga mengatur import model (Generate Lightmap UVs, remap material ke material project) dan texture.
     /// Aman dijalankan berulang: objek lama dengan nama yang sama diganti.
-    /// Menu: Tools > Coffee Corner > Pasang Model Blender (Day & Night). Dipanggil juga di akhir Build scene.
+    /// Sudah terpasang di Scene_Day & Scene_Night; dipanggil otomatis di akhir Build scene (menu pemasangnya sudah dihapus).
     /// </summary>
     public static class BlenderPropsInstaller
     {
@@ -68,7 +68,6 @@ namespace CoffeeCorner.EditorTools
 
         // ================================================================ menu
 
-        [MenuItem("Tools/Coffee Corner/Pasang Model Blender (Day & Night)", priority = 40)]
         public static void InstallBothScenes()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

@@ -13,7 +13,7 @@ namespace CoffeeCorner.EditorTools
     /// - baris "L : Ganti siang / malam" di petunjuk kontrol,
     /// - Build Settings: Scene_Day urutan pertama, Scene_Night kedua (SampleScene template dikeluarkan).
     /// Tidak mengubah objek static, jadi lightmap tidak perlu di-bake ulang. Aman dijalankan berulang.
-    /// Menu: Tools > Coffee Corner > Pasang Ganti Siang-Malam (Day & Night). Dipanggil juga di akhir Build scene.
+    /// Sudah terpasang di Scene_Day & Scene_Night; dipanggil otomatis di akhir Build scene (menu pemasangnya sudah dihapus).
     /// </summary>
     public static class DayNightSwitchInstaller
     {
@@ -21,7 +21,6 @@ namespace CoffeeCorner.EditorTools
         private const string HintKeyLine = "<b>L</b><pos=36%>Ganti siang / malam\n";
         private static readonly Vector2 HintPanelSize = new Vector2(440f, 360f);
 
-        [MenuItem("Tools/Coffee Corner/Pasang Ganti Siang-Malam (Day & Night)", priority = 41)]
         public static void InstallBothScenes()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)

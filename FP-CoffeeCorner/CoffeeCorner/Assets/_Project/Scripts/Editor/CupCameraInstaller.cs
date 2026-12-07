@@ -12,7 +12,7 @@ namespace CoffeeCorner.EditorTools
     /// Kamera showcase 3 (ShowcaseCam_CupDoF) dibuat lebih tinggi & menunduk (±47°) supaya permukaan kopi
     /// terlihat: latte art SG_CoffeeSwirl yang berputar/bergoyang + uap. Local Volume DoF ikut dipindah
     /// (kotak 30 cm di posisi kamera) dan jarak fokus VP_CupDoF disamakan dengan jarak kamera → kopi.
-    /// Menu: Tools > Coffee Corner > Atur Kamera Cangkir (Tombol 3). Nilai yang sama dipakai builder.
+    /// Sudah diterapkan di kedua scene; builder memakai nilai yang sama (menu pemasangnya sudah dihapus).
     /// </summary>
     public static class CupCameraInstaller
     {
@@ -24,7 +24,6 @@ namespace CoffeeCorner.EditorTools
 
         public static Vector3 Target(Vector3 cupPos) => cupPos + new Vector3(0f, CoffeeSurfaceY, 0f);
 
-        [MenuItem("Tools/Coffee Corner/Atur Kamera Cangkir (Tombol 3)", priority = 44)]
         public static void ApplyBothScenes()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
