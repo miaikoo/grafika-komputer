@@ -130,6 +130,8 @@ namespace CoffeeCorner.EditorTools
             BlenderPropsInstaller.InstallInOpenScene();
             // Tombol L: ganti suasana siang/malam saat aplikasi berjalan (memuat scene pasangan).
             DayNightSwitchInstaller.InstallInOpenScene(night);
+            // Shader Graph kelompok: neon berdenyut & latte art berputar (mengganti shader material).
+            ShaderGraphInstaller.Apply();
 
             Lightmapping.lightingSettings = VolumeProfileFactory.GetLightingSettings(night);
 

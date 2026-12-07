@@ -40,6 +40,19 @@ Alasan memuat scene pasangan (bukan menyalakan/mematikan lampu di scene yang sam
 lightmap, jadi mengubah lampu saat runtime tidak mengubahnya (lihat langkah 7: saklar lampu meja).
 Parameter di Inspector (`DayNightSwitcher`): tombol, scene tujuan, lama & warna fade.
 
+### Shader Graph (`Assets/_Project/Shaders/`)
+
+Pasang lewat **Tools → Coffee Corner → Pasang Shader Graph (Neon & Kopi)** (juga otomatis saat Build scene).
+Menu ini hanya mengganti shader material, jadi scene tidak berubah dan tidak perlu bake ulang.
+
+| Shader | Material | Efek | Parameter (Inspector material) |
+|---|---|---|---|
+| `SG_NeonPulse` | `M_EmissiveNeon` (neon "OPEN") | Emission berdenyut: `Emission = Emission Color × lerp(Min Glow, 1, sin(Time × Pulse Speed) → 0..1)` | Base Color, Emission Color (HDR), Pulse Speed, Min Glow |
+| `SG_CoffeeSwirl` | `M_CoffeeLatte` (permukaan kopi) | UV diputar (`Rotate`, Time × Spin Speed) lalu dipelintir (`Twirl`, sin(Time × Swirl Speed) × Swirl Strength) sebelum sampling latte art | Latte Texture, Spin Speed, Swirl Strength, Swirl Speed, Smoothness |
+
+Hubungan dengan interaksi: `SG_NeonPulse` memakai `_EmissionColor` yang sama dengan `LampToggle`, jadi **E** pada neon
+tetap menyalakan/mematikan neon; denyutnya hanya terlihat saat menyala. Buka graph dengan double-click file `.shadergraph`.
+
 ## 3. Cek URP Asset & Renderer
 
 Sudah sesuai dari template URP, cukup diverifikasi:
