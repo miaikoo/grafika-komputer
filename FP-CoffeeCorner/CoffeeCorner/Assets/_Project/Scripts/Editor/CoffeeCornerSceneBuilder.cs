@@ -404,7 +404,7 @@ namespace CoffeeCorner.EditorTools
                 foreach (var r in plant.GetComponentsInChildren<Renderer>())
                     if (leaves != null && r.sharedMaterial != null && r.sharedMaterial.name.Contains("leaves"))
                         r.sharedMaterial = leaves;
-                MarkStatic(root.gameObject);
+                MarkStatic(root.gameObject, false);
                 return root.gameObject;
             }
             Cyl("Pot", root, new Vector3(0f, 0.19f, 0f), 0.32f, 0.38f, "M_Brick");
@@ -462,7 +462,7 @@ namespace CoffeeCorner.EditorTools
                 if (l != null)
                 {
                     ConfigLight(l, LightType.Point, MaterialFactory.Hex("#FFB366"), PendantIntensity, PendantRange,
-                        i == 1 ? LightShadows.Soft : LightShadows.None, LightmapBakeType.Realtime);
+                        LightShadows.None, LightmapBakeType.Realtime);
                     l.enabled = _night; // kondisi awal = startOn
                     BarLights.Add(l);
                 }
@@ -477,7 +477,8 @@ namespace CoffeeCorner.EditorTools
                 var l = lamp.GetComponentInChildren<Light>(true);
                 if (l != null)
                 {
-                    ConfigLight(l, LightType.Point, MaterialFactory.Hex("#FFC48A"), PendantIntensity, PendantRange, LightShadows.Soft,
+                    ConfigLight(l, LightType.Point, MaterialFactory.Hex("#FFC48A"), PendantIntensity, PendantRange,
+                        _night ? LightShadows.Soft : LightShadows.None,
                         _night ? LightmapBakeType.Baked : LightmapBakeType.Realtime);
                     l.enabled = _night;
                     TableLights.Add(l);
@@ -491,7 +492,7 @@ namespace CoffeeCorner.EditorTools
             spotGo.transform.position = new Vector3(-1.0f, RoomH - 0.05f, BarZ - 0.7f);
             spotGo.transform.LookAt(new Vector3(-1.0f, BarTopY + 0.2f, BarZ + 0.1f));
             var spot = spotGo.AddComponent<Light>();
-            ConfigLight(spot, LightType.Spot, MaterialFactory.Hex("#FFE0B0"), 5f, 5f, LightShadows.Soft, LightmapBakeType.Realtime);
+            ConfigLight(spot, LightType.Spot, MaterialFactory.Hex("#FFE0B0"), 5f, 5f, LightShadows.None, LightmapBakeType.Realtime);
             spot.spotAngle = 50f;
             spot.innerSpotAngle = 30f;
             spot.enabled = _night;
@@ -1114,15 +1115,18 @@ namespace CoffeeCorner.EditorTools
         }
 
         /// <summary>Tandai static (GI, batching, occlusion). Teks TMP & kaca dikecualikan sebagian.</summary>
-        private static void MarkStatic(GameObject root)
+        private static void MarkStatic(GameObject root, bool batchingStatic = true)
         {
             foreach (var t in root.GetComponentsInChildren<Transform>(true))
             {
                 if (t.GetComponent<TMP_Text>() != null) continue; // mesh TMP dinamis, jangan di-batch
                 var r = t.GetComponent<Renderer>();
                 bool glass = r != null && r.sharedMaterial != null && r.sharedMaterial.name == "M_Glass";
-                GameObjectUtility.SetStaticEditorFlags(t.gameObject,
-                    glass ? StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccludeeStatic : EnvFlags);
+                StaticEditorFlags flags = glass
+                    ? StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccludeeStatic
+                    : EnvFlags;
+                if (!batchingStatic) flags &= ~StaticEditorFlags.BatchingStatic;
+                GameObjectUtility.SetStaticEditorFlags(t.gameObject, flags);
             }
         }
 

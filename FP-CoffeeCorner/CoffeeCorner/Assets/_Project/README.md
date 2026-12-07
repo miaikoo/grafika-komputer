@@ -63,6 +63,17 @@ prompt "[E] …" + crosshair + perubahan objek (cahaya, emission, rotasi pintu, 
 
 **6. Eksperimen Inspector** — semua parameter penting `[SerializeField]` + Tooltip; template 4 eksperimen + cadangan di `EXPERIMENTS.md`.
 
+## Optimasi performa
+
+Setelah membuka project, jalankan **Tools → Coffee Corner → Apply Performance Optimizations** (atau `Ctrl+Alt+Shift+O`) di Unity Editor:
+
+- FBX tanaman eksternal memakai dua level mesh LOD pada batas layar 25% dan 12.5%.
+- Tekstur tanaman dikompresi; desktop dibatasi 1K dan Android 512 px.
+- Material opaque mengaktifkan GPU instancing. Tanaman berulang tidak memakai static batching agar dapat di-instancing.
+- Bayangan realtime dibatasi ke Directional Light. Bayangan lampu lokal realtime dinonaktifkan, sementara bayangan baked dipertahankan. Jarak bayangan PC menjadi 20 m (2 cascade), dan Mobile 15 m (1 cascade).
+
+Optimasi scene dapat diterapkan tanpa membangun ulang scene. Jika model tanaman diimpor ulang, bake ulang pencahayaan agar lightmap sesuai dengan model terbaru.
+
 ## Urutan demo
 
 1. Tunjukkan folder project, Hierarchy, prefab, model Blender kelompok vs aset eksternal.

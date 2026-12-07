@@ -90,6 +90,7 @@ namespace CoffeeCorner.EditorTools
                     created++;
                 }
                 AssignTexturesIfEmpty(mat, def);
+                if (!def.Transparent) mat.enableInstancing = true;
                 EditorUtility.SetDirty(mat);
             }
             AssetDatabase.SaveAssets();
@@ -114,6 +115,7 @@ namespace CoffeeCorner.EditorTools
         {
             Color baseColor = Hex(def.BaseHex);
             baseColor.a = def.Alpha;
+            mat.enableInstancing = !def.Transparent;
             mat.SetColor("_BaseColor", baseColor);
             mat.SetFloat("_Metallic", def.Metallic);
             mat.SetFloat("_Smoothness", def.Smoothness);
