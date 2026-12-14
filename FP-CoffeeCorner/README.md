@@ -12,6 +12,13 @@ Final Project EAS Grafika Komputer: sebuah kafe kecil satu ruangan (±8 × 6 × 
   - `Randi Palguna Artayasa`, `5025231020`
   - `Hikmia Sofia Nur Izzati`, `5025231147`
 
+### Pembagian kontribusi
+
+| Anggota | Kontribusi |
+| --- | --- |
+| Hikmia Sofia Nur Izzati | Setup project URP; kontrol player dan interaksi; scene builder dan material; texture PBR dan model eksternal; scene Day dan Night; optimasi performa; dokumentasi |
+| Randi Palguna Artayasa | Model Blender; penempatan props dan penyesuaian lighting; pergantian siang dan malam saat runtime; Shader Graph (neon dan kopi); VFX uap dan semburan; kamera cangkir |
+
 ## Teknologi
 
 - Unity **6000.6.11f1**, Universal Render Pipeline (URP) 17.6, Forward+
@@ -86,7 +93,29 @@ Folder `Library/`, `Temp/`, `Logs/`, `UserSettings/`, dan file `.csproj`/`.slnx`
 
 ## Screenshot
 
-_Belum diisi: tambahkan screenshot 4 kamera showcase untuk Day & Night, perbandingan PP ON/OFF, dan sebelum/sesudah bake._
+### Scene (kamera Wide)
+
+| Siang | Malam |
+| --- | --- |
+| ![Scene siang dari kamera Wide](CoffeeCorner/Assets/_Project/Docs/Screenshots/scene_day_cam1.png) | ![Scene malam dari kamera Wide](CoffeeCorner/Assets/_Project/Docs/Screenshots/scene_night_cam1.png) |
+
+### Shader Graph
+
+**SG_NeonPulse**: neon "OPEN" berdenyut.
+
+![Shader Graph SG_NeonPulse](CoffeeCorner/Assets/_Project/Docs/Screenshots/shadergraph_neon_pulse.png)
+
+**SG_CoffeeSwirl**: latte art berputar di permukaan kopi.
+
+![Shader Graph SG_CoffeeSwirl](CoffeeCorner/Assets/_Project/Docs/Screenshots/shadergraph_coffee_swirl.png)
+
+### Profiling
+
+| Sebelum optimasi | Sesudah optimasi |
+| --- | --- |
+| ![Profiler sebelum optimasi](CoffeeCorner/Assets/_Project/Docs/Screenshots/profiler_before.png) | ![Profiler sesudah optimasi](CoffeeCorner/Assets/_Project/Docs/Screenshots/profiler_after.png) |
+
+Angka lengkap sebelum dan sesudah optimasi ada di [Optimasi performa](CoffeeCorner/Assets/_Project/README.md#optimasi-performa).
 
 ## Lisensi
 

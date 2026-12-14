@@ -68,17 +68,89 @@ prompt "[E] …" + crosshair + perubahan objek (cahaya, emission, rotasi pintu, 
 Setelah membuka project, jalankan **Tools → Coffee Corner → Apply Performance Optimizations** (atau `Ctrl+Alt+Shift+O`) di Unity Editor:
 
 - FBX tanaman eksternal memakai dua level mesh LOD pada batas layar 25% dan 12.5%.
-- Tekstur tanaman dikompresi; desktop dibatasi 1K dan Android 512 px.
+- Tekstur tanaman dibatasi 512 px di Android. Di desktop batasnya 1K, sama dengan ukuran file aslinya.
 - Material opaque mengaktifkan GPU instancing. Tanaman berulang tidak memakai static batching agar dapat di-instancing.
 - Bayangan realtime dibatasi ke Directional Light. Bayangan lampu lokal realtime dinonaktifkan, sementara bayangan baked dipertahankan. Jarak bayangan PC menjadi 20 m (2 cascade), dan Mobile 15 m (1 cascade).
 
 Optimasi scene dapat diterapkan tanpa membangun ulang scene. Jika model tanaman diimpor ulang, bake ulang pencahayaan agar lightmap sesuai dengan model terbaru.
 
-## Urutan demo
+### Target
 
-1. Tunjukkan folder project, Hierarchy, prefab, model Blender kelompok vs aset eksternal.
-2. Play **Scene_Day** → jalan dari pintu, tunjukkan tidak tembus dinding.
-3. E di pintu (buka/tutup), E di saklar bar (lampu nyala), E di papan menu (info).
-4. Tombol 1–4 kamera showcase; tombol P post-processing ON/OFF.
-5. Play **Scene_Night** → neon + bloom + lampu lokal; matikan lampu bar (realtime → padam) vs lampu meja (baked → cahaya tetap) → jelaskan.
-6. Demo 4 eksperimen parameter.
+- Perangkat: laptop Lenovo (82Y9), AMD Ryzen 7 7840HS, NVIDIA GeForce RTX 4050 Laptop 6 GB, RAM 16 GB, Windows 11
+- Resolusi: ±979 × 551 (Game view Editor, rasio 16:9 Aspect), sama untuk kondisi sebelum dan sesudah
+- Target frame rate: **60 FPS** (frame time ≤ 16,7 ms)
+
+### Perubahan yang dilakukan
+
+| # | Tindakan | Sebelum | Sesudah |
+| --- | --- | --- | --- |
+| 1 | LOD tanaman (`PF_Plant`) | 1 mesh penuh di semua jarak | LOD0 → LOD1 (50% segitiga) di 25% layar → LOD2 (25%) di 12,5%, cull di 3% |
+| 2 | Batas ukuran tekstur tanaman | 2048 di semua platform | Android 512; desktop 1024 (tidak berdampak karena file aslinya 1024 px) |
+| 3 | GPU instancing material opaque | Nonaktif | Aktif di 17 material `M_*` |
+| 4 | Bayangan realtime lampu lokal | Aktif | Nonaktif, hanya Directional Light (bayangan baked tetap ada) |
+| 5 | Jarak & cascade bayangan | 50 m, 4 cascade | 20 m, 2 cascade (Mobile 15 m, 1 cascade) |
+
+### Hasil pengukuran
+
+Kedua kondisi diukur di perangkat, scene, dan posisi kamera showcase yang sama.
+Kondisi "sebelum" = commit `4eaa43b`; kondisi "sesudah" = commit `0c26ba3`.
+Angka diambil dari satu kali pembacaan jendela **Statistics** (Game view), dengan **Profiler** sebagai bukti pendukung.
+
+| Posisi kamera | Metrik | Sebelum | Sesudah | Selisih |
+| --- | --- | --- | --- | --- |
+| Kamera 1 (Wide) | FPS | 208,7 | 244,1 | +35,4 (+17,0%) |
+| | Frame time total (ms) | 4,8 | 4,1 | −0,7 (−14,6%) |
+| | Frame time GPU (ms) | 1,6 | 1,2 | −0,4 (−25,0%) |
+| | Draw calls | 739 | 462 | −277 (−37,5%) |
+| | SetPass calls | 95 | 110 | +15 (+15,8%) |
+| | Tris | 2,6 jt | 1,4 jt | −1,2 jt (−46%) |
+| | Verts | 2,3 jt | 1,2 jt | −1,1 jt (−48%) |
+| Kamera 2 (Bar) | FPS | 192,2 | 253,9 | +61,7 (+32,1%) |
+| | Frame time total (ms) | 5,2 | 3,9 | −1,3 (−25,0%) |
+| | Frame time GPU (ms) | 1,3 | 1,0 | −0,3 (−23,1%) |
+| | Draw calls | 430 | 246 | −184 (−42,8%) |
+| | SetPass calls | 71 | 59 | −12 (−16,9%) |
+| | Tris | 512,5 rb | 307,3 rb | −205,2 rb (−40,0%) |
+| | Verts | 454,9 rb | 275,3 rb | −179,6 rb (−39,5%) |
+
+Scene: Night, post-processing ON. Memori tekstur kamera 1 (Statistics → "Total Texture Memory"): 73,8 MB → 75,6 MB.
+
+**Kesimpulan:** target 60 FPS tercapai sebelum dan sesudah optimasi. Draw calls dan jumlah segitiga turun sekitar 37–46% di kedua kamera.
+
+**Yang tidak membaik:** SetPass calls di kamera 1 naik 95 → 110, seiring draw call yang tidak lewat SRP Batcher naik 18 → 41. Memori tekstur desktop tidak turun karena tekstur tanaman memang sudah 1024 px.
+
+**Catatan pengukuran:** pada kondisi "sebelum", satu varian shader bayangan (URP Lit, ShadowCaster, alpha test) gagal dikompilasi karena memori laptop penuh. Bayangan objek alpha test seperti daun bisa tidak tergambar benar di kondisi itu.
+
+**Dampak visual:** dari kamera Wide, tampilan keseluruhan hampir tidak berubah: pencahayaan, material, dan komposisi tetap sama. Perbedaan yang terlihat ada di tanaman sudut ruangan: beberapa daun dan bagian bawah potnya sedikit lebih gelap setelah memakai LOD.
+
+| Sebelum | Sesudah |
+| --- | --- |
+| ![Scene malam kamera Wide sebelum optimasi](Docs/Screenshots/scene_night_cam1_before.png) | ![Scene malam kamera Wide sesudah optimasi](Docs/Screenshots/scene_night_cam1.png) |
+
+**Bukti pengukuran** (`Docs/Screenshots/`)
+
+| | Sebelum | Sesudah |
+| --- | --- | --- |
+| Statistics kamera 1 | ![Statistics kamera 1 sebelum optimasi](Docs/Screenshots/stats_before.png) | ![Statistics kamera 1 sesudah optimasi](Docs/Screenshots/stats_after.png) |
+| Statistics kamera 2 | ![Statistics kamera 2 sebelum optimasi](Docs/Screenshots/stats_before_cam2.png) | ![Statistics kamera 2 sesudah optimasi](Docs/Screenshots/stats_after_cam2.png) |
+| Profiler (CPU Usage) | ![Profiler sebelum optimasi](Docs/Screenshots/profiler_before.png) | ![Profiler sesudah optimasi](Docs/Screenshots/profiler_after.png) |
+
+**Cara mengukur kondisi "sebelum" tanpa merusak project:**
+
+```bash
+git worktree add CoffeeCorner_before 4eaa43b
+```
+
+Jalankan dari root repository. Buka folder `CoffeeCorner_before/FP-CoffeeCorner/CoffeeCorner` di Unity Hub, ukur, lalu hapus dengan `git worktree remove --force CoffeeCorner_before`.
+
+## Urutan demo (±4–5 menit)
+
+1. **Project (20 dtk)** — folder `_Project`, model Blender kelompok (`Models/Blender`) vs aset eksternal CC0 (`Models/External`), prefab, Shader Graph di `Shaders/`.
+2. **Eksplorasi (40 dtk)** — Play **Scene_Day**, jalan dari pintu, tunjukkan player tidak tembus dinding/meja; tunjukkan crosshair, prompt `[E]`, dan petunjuk kontrol (Tab).
+3. **Interaksi (50 dtk)** — E di pintu (buka/tutup), saklar lampu bar, papan menu (panel info), mesin kopi → **VFX burst** semburan uap.
+4. **Material & VFX ambient (20 dtk)** — dekati cangkir: uap kopi terus mengepul (**VFX ambient**), latte berputar (**SG_CoffeeSwirl**); tunjukkan kayu, logam, kaca, bata.
+5. **Kamera & post-processing (30 dtk)** — tombol 1–4 kamera showcase (3 = cangkir + Depth of Field), tombol P untuk PP ON/OFF, lalu 0 kembali.
+6. **Ganti lighting (40 dtk)** — tekan **L** → malam (posisi tetap). Tunjukkan neon "OPEN" berdenyut (**SG_NeonPulse**) + bloom, E di neon untuk ON/OFF.
+7. **Baked vs realtime (30 dtk)** — matikan lampu bar (Realtime → padam) vs lampu meja (Baked → cahaya di lightmap tetap). Jelaskan: lightmap tidak ikut berubah saat lampu realtime diubah, makanya siang/malam memakai lightmap masing-masing.
+8. **Optimasi (40 dtk)** — tampilkan Stats/Profiler di posisi kamera yang sama, lalu tabel sebelum–sesudah di atas; tunjukkan LOD tanaman berganti saat menjauh (Scene view).
+9. **Penutup (10 dtk)** — nama & NRP anggota, link GitHub/build.
